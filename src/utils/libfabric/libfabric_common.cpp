@@ -188,7 +188,9 @@ namespace {
         /*needs_prov_name_hint=*/false,
         /*needs_full_topology=*/true,
         /*needs_all_rail_progress=*/false,
-        /*notify_after_completion=*/false,
+        // cxi rejects fi_writemsg(FI_REMOTE_CQ_DATA) with -FI_EBADFLAGS (Aurora, libfabric 2.3.1): plain writes,
+        // notified after completion, as for verbs and tcp.
+        /*notify_after_completion=*/true,
         /*single_domain=*/false,
         /*select_domains=*/nullptr,
     };
