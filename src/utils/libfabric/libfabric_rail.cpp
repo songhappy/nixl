@@ -1812,7 +1812,8 @@ nixlLibfabricRail::registerMemory(void *buffer,
                 // provider ignores the device handle for ROCr), so the
                 // zero-initialized union is sufficient.
 #if FI_VERSION(FI_MAJOR_VERSION, FI_MINOR_VERSION) >= FI_VERSION(2, 3)
-                mr_attr.device.rocr = device_id;
+                // Local Aurora build: HPE Cray libfabric 2.3.1 reports 2.3 but has no device.rocr.
+                // mr_attr.device.rocr = device_id;
 #endif
                 NIXL_DEBUG << "ROCr memory registration - iface: FI_HMEM_ROCR, device_id: "
                            << device_id;
